@@ -50,11 +50,23 @@ function parseArgs(args) {
     } else if (arg === '-s' || arg === '--strict') {
       options.strict = true;
     } else if (arg === '-f' || arg === '--format') {
-      options.format = args[++i] || 'text';
+      const fmt = args[++i] || 'text';
+      if (!['text', 'markdown', 'json'].includes(fmt)) {
+        throw new Error(`Invalid format "${fmt}". Expected: text, markdown, or json.`);
+      }
+      options.format = fmt;
     } else if (arg === '-c' || arg === '--context') {
-      options.context = parseInt(args[++i] || '3', 10);
+      const ctx = Number(args[++i]);
+      if (!Number.isInteger(ctx) || ctx < 0) {
+        throw new Error('--context must be a non-negative integer.');
+      }
+      options.context = ctx;
     } else if (arg === '-b' || arg === '--budget') {
-      options.budget = parseInt(args[++i] || '0', 10);
+      const b = Number(args[++i]);
+      if (!Number.isInteger(b) || b <= 0) {
+        throw new Error('--budget must be a positive integer.');
+      }
+      options.budget = b;
     } else if (!arg.startsWith('-') && !options.file) {
       options.file = arg;
     }

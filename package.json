@@ -7,11 +7,17 @@
   "bin": {
     "crash-lens": "bin/crash-lens.js"
   },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
   "exports": {
     ".": "./src/index.js"
   },
   "scripts": {
-    "test": "node --test test/*.test.js",
+    "test": "node --test",
     "start": "node bin/crash-lens.js"
   },
   "repository": {
@@ -32,12 +38,11 @@
     "vitest",
     "jest"
   ],
-  "author": "ilhamxkyo <xanderilham4@gmail.com>",
+  "author": "IlhamXkyo <IlhamXkyo@users.noreply.github.com>",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/IlhamXkyo/crash-lens/issues"
   },
-  "homepage": "https://github.com/IlhamXkyo/crash-lens#readme",
   "engines": {
     "node": ">=18.0.0"
   }
